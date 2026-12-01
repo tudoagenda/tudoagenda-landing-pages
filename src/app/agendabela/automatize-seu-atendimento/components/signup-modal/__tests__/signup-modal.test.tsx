@@ -91,7 +91,7 @@ describe("Cadastro (Passo 1 de 2)", () => {
     renderAt();
     fireEvent.click(screen.getByRole("button", { name: "Criar minha conta" }));
     expect(mockSignup).not.toHaveBeenCalled();
-    expect(screen.getByText("Informe o WhatsApp com DDD.")).toBeInTheDocument();
+    expect(screen.getByText("Informe o celular com DDD (o mesmo do WhatsApp).")).toBeInTheDocument();
     expect(screen.getByText("Confira o e-mail.")).toBeInTheDocument();
   });
 
@@ -229,7 +229,7 @@ describe("Cadastro (Passo 1 de 2)", () => {
     fireEvent.change(screen.getByLabelText("Nome do salão ou espaço"), { target: { value: "Studio" } });
     fireEvent.click(screen.getByRole("button", { name: "Criar minha conta" }));
     expect(screen.getByLabelText("WhatsApp com DDD")).toHaveFocus();
-    expect(screen.getByText("Informe o WhatsApp com DDD.")).toHaveAttribute("role", "alert");
+    expect(screen.getByText("Informe o celular com DDD (o mesmo do WhatsApp).")).toHaveAttribute("role", "alert");
   });
 
   it("e-mail sem TLD de 2+ letras não passa", () => {
@@ -363,7 +363,7 @@ describe("Já tem conta", () => {
   it("no computador, Entrar no app vira orientação", async () => {
     await reach();
     expect(screen.queryByRole("link", { name: "Entrar no app" })).not.toBeInTheDocument();
-    expect(screen.getByText(/Abra o app Agenda Bela no seu celular/)).toBeInTheDocument();
+    expect(screen.getByText(/Aponte a câmera do celular para baixar o app/)).toBeInTheDocument();
   });
 });
 
