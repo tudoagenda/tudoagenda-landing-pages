@@ -344,7 +344,9 @@ export const SignupModal = ({
       writeSignupContext(next);
       setCtx(next);
       setPassword("");
-      if (firstTimeInTab("lp_signup_completed")) pushAgendaBelaMainEvent({ event: "lp_signup_completed" });
+      if (firstTimeInTab("lp_signup_completed")) {
+        pushAgendaBelaMainEvent({ event: "lp_signup_completed", event_id: result.signupEventId });
+      }
       setStep("escolha");
     } catch (err) {
       if (err instanceof SignupWebError && err.code === "EMAIL_ALREADY_REGISTERED") {

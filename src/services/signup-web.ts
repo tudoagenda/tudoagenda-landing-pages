@@ -19,6 +19,8 @@ export interface SignupWebResult {
   profileId: string;
   email: string;
   accessLinkSent: boolean;
+  /** event_id do CompleteRegistration na CAPI (A14). Ausente em backend antigo. */
+  signupEventId?: string;
 }
 
 export class SignupWebError extends Error {

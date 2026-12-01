@@ -56,6 +56,9 @@ type LandingEvent =
     }
   | {
       event: "lp_signup_completed";
+      /** O mesmo event_id do CompleteRegistration da CAPI (backend
+       * `signupEventId`), para a Meta deduplicar Pixel e servidor (A14). */
+      event_id?: string;
     }
   | {
       event: "paywall_viewed";
@@ -488,7 +491,9 @@ export function pushLandingEvent(
       ...reset,
       ...attribution,
       ...eventData,
-      event_id: undefined,
+      // A14: o cadastro concluído leva o event_id que o backend usou na CAPI.
+      event_id:
+        eventData.event === "lp_signup_completed" ? eventData.event_id : undefined,
     });
     return;
   }
