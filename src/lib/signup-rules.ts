@@ -29,6 +29,14 @@ export function phoneDigitsBR(value: string): string {
   return digits.slice(0, 11);
 }
 
+/**
+ * Celular brasileiro: DDD + 9 + 8 dígitos (11 dígitos, sem o 55). O cadastro
+ * exige celular porque o link de acesso vai por WhatsApp (A21).
+ */
+export function isMobileBR(digits: string): boolean {
+  return /^[1-9]{2}9\d{8}$/.test(digits);
+}
+
 export const PASSWORD_RULES: {
   label: string;
   problem: string;

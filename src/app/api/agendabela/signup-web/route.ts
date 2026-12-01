@@ -8,7 +8,7 @@ import {
   readJson,
   str,
 } from "@/lib/server/landing-backend";
-import { phoneDigitsBR } from "@/lib/signup-rules";
+import { isMobileBR, phoneDigitsBR } from "@/lib/signup-rules";
 
 /**
  * BFF do cadastro SEM cartão (Opção B): repassa ao backend
@@ -46,8 +46,8 @@ export async function POST(req: Request) {
   if (!EMAIL_REGEX.test(email)) {
     return NextResponse.json({ error: "Confira o e-mail." }, { status: 400 });
   }
-  if (phone.length < 10) {
-    return NextResponse.json({ error: "Confira o WhatsApp com DDD." }, { status: 400 });
+  if (!isMobileBR(phone)) {
+    return NextResponse.json({ error: "Informe o celular com DDD (o mesmo do WhatsApp)." }, { status: 400 });
   }
   const pwProblem = passwordProblem(password);
   if (pwProblem) {

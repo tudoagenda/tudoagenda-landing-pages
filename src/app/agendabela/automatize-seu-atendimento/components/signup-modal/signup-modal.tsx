@@ -20,7 +20,8 @@ import {
 } from "@/lib/analytics/dataLayer";
 import { SignupWebError, signupWebService } from "@/services/signup-web";
 import { ChevronLeft, Eye, EyeOff, X } from "lucide-react";
-import { EMAIL_REGEX, PASSWORD_RULES, phoneDigitsBR } from "@/lib/signup-rules";
+import { EMAIL_REGEX, PASSWORD_RULES, isMobileBR, phoneDigitsBR } from "@/lib/signup-rules";
+import qrBaixarApp from "@/app/agendabela/_lojas/assets/qr-app-para-salao-de-beleza.svg";
 import {
   type SignupContext,
   firstNameOf,
@@ -144,10 +145,21 @@ function OpenAppButton({
   if (device === null) return null;
   if (device === "desktop") {
     if (!desktopHint) return null;
+    // A21: no computador não havia como chegar ao app. O QR abre a página da
+    // loja no celular (a mesma das landings de loja, com ?ref=qr_desktop).
     return (
-      <p className={`${BODY} text-center`}>
-        Abra o app Agenda Bela no seu celular e entre com seu e-mail e senha.
-      </p>
+      <div className="flex flex-col items-center gap-2">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={qrBaixarApp.src}
+          width={116}
+          height={116}
+          alt="QR code para baixar o app Agenda Bela no celular"
+        />
+        <p className={`${BODY} text-center`}>
+          Aponte a câmera do celular para baixar o app e entre com seu e-mail e senha.
+        </p>
+      </div>
     );
   }
   const store = device === "ios" ? "app_store" : "google_play";
@@ -294,8 +306,10 @@ export const SignupModal = ({
     const e: CadastroErrors = {};
     if (!name.trim()) e.name = "Conte como você quer ser chamada.";
     if (!salonName.trim()) e.salonName = "Informe o nome do salão ou espaço.";
-    if (phone.replace(/\D/g, "").length < 10)
-      e.phone = "Informe o WhatsApp com DDD.";
+    // A21: só celular. O link de acesso vai por WhatsApp, que não chega a
+    // telefone fixo (10 dígitos).
+    if (!isMobileBR(phoneDigitsBR(phone)))
+      e.phone = "Informe o celular com DDD (o mesmo do WhatsApp).";
     if (!EMAIL_REGEX.test(email.trim()))
       e.email = "Confira o e-mail.";
     if (!PASSWORD_RULES.every((r) => r.test(password)))
