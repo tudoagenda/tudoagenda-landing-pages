@@ -1,3 +1,4 @@
+import { sanitizeSignupAttribution } from "@/lib/signup-attribution";
 import { NextResponse } from "next/server";
 import {
   SIGNUP_TIMEOUT_MS,
@@ -59,7 +60,15 @@ export async function POST(req: Request) {
     response = await fetch(`${getBackendApiUrl()}/subscriptions/signup-web`, {
       method: "POST",
       headers: buildLandingHeaders(req, "signup-web"),
-      body: JSON.stringify({ name, salonName, email, phone, password }),
+      body: JSON.stringify({
+        name,
+        salonName,
+        email,
+        phone,
+        password,
+        // A1: só chaves conhecidas e dentro do teto do backend.
+        attribution: sanitizeSignupAttribution(body.attribution),
+      }),
       signal: AbortSignal.timeout(SIGNUP_TIMEOUT_MS),
     });
   } catch (error) {
@@ -107,6 +116,8 @@ export async function POST(req: Request) {
       profileId: result.profileId,
       email: typeof result.email === "string" ? result.email : email,
       accessLinkSent: result.accessLinkSent === true,
+      // A14: event_id da CAPI para o Pixel deduplicar.
+      ...(typeof result.signupEventId === "string" ? { signupEventId: result.signupEventId } : {}),
     },
     { status: 201 },
   );
