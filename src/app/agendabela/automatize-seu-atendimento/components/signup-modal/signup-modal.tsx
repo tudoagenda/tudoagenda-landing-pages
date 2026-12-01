@@ -19,6 +19,7 @@ import {
   type SignupStep,
 } from "@/lib/analytics/dataLayer";
 import { SignupWebError, signupWebService } from "@/services/signup-web";
+import { getSignupAttribution } from "@/lib/signup-attribution";
 import { ChevronLeft, Eye, EyeOff, X } from "lucide-react";
 import { EMAIL_REGEX, PASSWORD_RULES, phoneDigitsBR } from "@/lib/signup-rules";
 import {
@@ -331,6 +332,7 @@ export const SignupModal = ({
         phone: phoneDigitsBR(phone),
         email: normalizedEmail,
         password,
+        attribution: getSignupAttribution(),
       });
       takeSignupUncertain(normalizedEmail);
       const next: SignupContext = {

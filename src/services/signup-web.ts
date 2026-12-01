@@ -11,6 +11,8 @@ export interface SignupWebParams {
   phone: string;
   email: string;
   password: string;
+  /** Origem de aquisição (A1). Opcional. */
+  attribution?: import("@/lib/signup-attribution").SignupAttribution;
 }
 
 export interface SignupWebResult {

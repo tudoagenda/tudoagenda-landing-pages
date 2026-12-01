@@ -1,3 +1,4 @@
+import { captureFirstTouch } from "@/lib/signup-attribution";
 /**
  * Helper centralizado pra push de eventos no dataLayer do GTM.
  *
@@ -532,6 +533,8 @@ function getAttributionContext(): AttributionContext {
 
   if (Object.keys(currentAttribution).length > 0) {
     persistAttribution(currentAttribution);
+    // A1: primeiro toque de 30 dias para o cadastro (lib/signup-attribution).
+    captureFirstTouch();
     return currentAttribution;
   }
 
