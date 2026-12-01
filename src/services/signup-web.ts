@@ -11,12 +11,16 @@ export interface SignupWebParams {
   phone: string;
   email: string;
   password: string;
+  /** Origem de aquisição (A1). Opcional. */
+  attribution?: import("@/lib/signup-attribution").SignupAttribution;
 }
 
 export interface SignupWebResult {
   profileId: string;
   email: string;
   accessLinkSent: boolean;
+  /** event_id do CompleteRegistration na CAPI (A14). Ausente em backend antigo. */
+  signupEventId?: string;
 }
 
 export class SignupWebError extends Error {
