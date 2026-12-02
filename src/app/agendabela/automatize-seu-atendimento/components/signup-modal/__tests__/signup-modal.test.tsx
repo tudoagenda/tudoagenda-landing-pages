@@ -24,7 +24,8 @@ const CTX = {
   profileId: "11111111-2222-3333-4444-555555555555",
   email: "carla@exemplo.com",
   firstName: "Carla",
-  startTrialToken: "t.k.n", accessLinkSent: true,
+  startTrialToken: "t.k.n",
+  accessLinkSent: true,
 };
 
 function setUA(ua: string) {
