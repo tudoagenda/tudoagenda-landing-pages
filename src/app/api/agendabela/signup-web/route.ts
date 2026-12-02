@@ -118,6 +118,9 @@ export async function POST(req: Request) {
       accessLinkSent: result.accessLinkSent === true,
       // A14: event_id da CAPI para o Pixel deduplicar.
       ...(typeof result.signupEventId === "string" ? { signupEventId: result.signupEventId } : {}),
+      ...(typeof result.startTrialToken === "string"
+        ? { startTrialToken: result.startTrialToken }
+        : {}),
     },
     { status: 201 },
   );

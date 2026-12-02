@@ -24,7 +24,7 @@ const CTX = {
   profileId: "11111111-2222-3333-4444-555555555555",
   email: "carla@exemplo.com",
   firstName: "Carla",
-  accessLinkSent: true,
+  startTrialToken: "t.k.n", accessLinkSent: true,
 };
 
 function setUA(ua: string) {
@@ -462,7 +462,7 @@ describe("Cartão", () => {
     fireEvent.click(screen.getByRole("button", { name: "Cadastrar cartão e começar" }));
 
     await waitFor(() => expect(window.location.href).toBe("https://pay.abacatepay.com/x"));
-    expect(mockStartTrial).toHaveBeenCalledWith(CTX.profileId, "11144477735");
+    expect(mockStartTrial).toHaveBeenCalledWith(CTX.profileId, "11144477735", "t.k.n");
     expect(JSON.parse(sessionStorage.getItem(SIGNUP_CONTEXT_KEY)!).checkoutPending).toBe(true);
     expect(window.dataLayer).toContainEqual(
       expect.objectContaining({ event: "checkout_opened", flow: "new_signup", source: "lp_signup_web" }),

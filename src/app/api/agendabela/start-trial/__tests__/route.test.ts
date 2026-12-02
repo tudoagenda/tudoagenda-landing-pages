@@ -43,6 +43,18 @@ describe("POST /api/agendabela/start-trial", () => {
     expect(JSON.parse(init.body as string)).toEqual({ taxId: "11144477735" });
   });
 
+  it("repassa o token do cadastro; sem ele ou malformado, não manda", async () => {
+    const sent = async (token?: string) => {
+      const f = mockFetch(200, { checkoutUrl: "https://pay.abacatepay.com/c" });
+      await POST(req({ profileId: PID, taxId: "11144477735", token }));
+      const [, init] = f.mock.calls[f.mock.calls.length - 1] as [string, RequestInit];
+      return (init.headers as Record<string, string>)["X-Start-Trial-Token"];
+    };
+    expect(await sent("a.b-c.d_e")).toBe("a.b-c.d_e");
+    expect(await sent("a\nb")).toBeUndefined();
+    expect(await sent()).toBeUndefined();
+  });
+
   it("com LANDING_CHECKOUT_RETURN=1 manda origin: landing", async () => {
     process.env.LANDING_CHECKOUT_RETURN = "1";
     const f = mockFetch(200, { checkoutUrl: "https://pay.abacatepay.com/c" });

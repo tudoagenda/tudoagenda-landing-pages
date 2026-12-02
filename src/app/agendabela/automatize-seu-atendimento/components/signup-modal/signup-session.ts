@@ -13,6 +13,8 @@ export interface SignupContext {
   email: string;
   firstName: string;
   accessLinkSent: boolean;
+  /** Só abre o checkout desta conta. Ausente em backend antigo. */
+  startTrialToken?: string;
   /** true entre o redirect para o checkout e a volta para a landing. */
   checkoutPending?: boolean;
   /** O cartão entrou (Aprovado). Reabrir leva de volta ao Aprovado. */
@@ -36,6 +38,8 @@ export function readSignupContext(): SignupContext | null {
       email: parsed.email,
       firstName: typeof parsed.firstName === "string" ? parsed.firstName : "",
       accessLinkSent: parsed.accessLinkSent === true,
+      startTrialToken:
+        typeof parsed.startTrialToken === "string" ? parsed.startTrialToken : undefined,
       checkoutPending: parsed.checkoutPending === true,
       cardDone: parsed.cardDone === true,
       cardRegisteredAt:

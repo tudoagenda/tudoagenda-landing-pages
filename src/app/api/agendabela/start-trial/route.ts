@@ -54,6 +54,7 @@ function classifyConflict(
 export async function POST(req: Request) {
   const body = await readJson(req);
   const profileId = str(body?.profileId);
+  const token = str(body?.token).slice(0, 1024);
   const taxId = str(body?.taxId).replace(/\D/g, "");
 
   if (!PROFILE_ID_REGEX.test(profileId)) {
@@ -75,7 +76,10 @@ export async function POST(req: Request) {
       `${getBackendApiUrl()}/subscriptions/${encodeURIComponent(profileId)}/start-trial`,
       {
         method: "POST",
-        headers: buildLandingHeaders(req, "start-trial"),
+        headers: {
+          ...buildLandingHeaders(req, "start-trial"),
+          ...(/^[\w.-]+$/.test(token) ? { "X-Start-Trial-Token": token } : {}),
+        },
         body: JSON.stringify(payload),
         signal: AbortSignal.timeout(BACKEND_TIMEOUT_MS),
       },
