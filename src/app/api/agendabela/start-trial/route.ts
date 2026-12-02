@@ -113,6 +113,16 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: GENERIC_ERROR }, { status: 502 });
   }
 
+  if (response.status === 401) {
+    // Sem token do cadastro (aba antiga) ou token vencido: repetir não resolve.
+    return NextResponse.json(
+      {
+        error:
+          "Por segurança, entre no app pelo link que mandamos para você e cadastre o cartão por lá.",
+      },
+      { status: 401 },
+    );
+  }
   if (response.status === 404) {
     return NextResponse.json(
       { error: "Não encontrei sua conta. Recarregue a página e tente de novo." },

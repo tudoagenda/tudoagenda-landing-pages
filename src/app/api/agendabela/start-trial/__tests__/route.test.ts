@@ -55,6 +55,13 @@ describe("POST /api/agendabela/start-trial", () => {
     expect(await sent()).toBeUndefined();
   });
 
+  it("401: manda entrar pelo link, sem pedir para tentar de novo", async () => {
+    mockFetch(401, {});
+    const res = await POST(req({ profileId: PID, taxId: "11144477735" }));
+    expect(res.status).toBe(401);
+    expect((await res.json()).error).toContain("pelo link");
+  });
+
   it("com LANDING_CHECKOUT_RETURN=1 manda origin: landing", async () => {
     process.env.LANDING_CHECKOUT_RETURN = "1";
     const f = mockFetch(200, { checkoutUrl: "https://pay.abacatepay.com/c" });
