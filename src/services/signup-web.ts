@@ -19,6 +19,8 @@ export interface SignupWebResult {
   profileId: string;
   email: string;
   accessLinkSent: boolean;
+  /** Devolvido no start-trial. Ausente em backend antigo. */
+  startTrialToken?: string;
   /** event_id do CompleteRegistration na CAPI (A14). Ausente em backend antigo. */
   signupEventId?: string;
 }
@@ -72,10 +74,10 @@ export const signupWebService = {
       "Não deu para mandar o link agora. Tente de novo em instantes.",
     ),
 
-  startTrial: (profileId: string, taxId: string) =>
+  startTrial: (profileId: string, taxId: string, token?: string) =>
     post<{ checkoutUrl: string }>(
       "/api/agendabela/start-trial",
-      { profileId, taxId },
+      { profileId, taxId, token },
       "Não consegui abrir o pagamento agora. Tente de novo em instantes.",
     ),
 };

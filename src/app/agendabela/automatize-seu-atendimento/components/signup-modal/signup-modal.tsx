@@ -354,6 +354,7 @@ export const SignupModal = ({
         email: result.email,
         firstName: firstNameOf(name),
         accessLinkSent: result.accessLinkSent,
+        startTrialToken: result.startTrialToken,
       };
       writeSignupContext(next);
       setCtx(next);
@@ -441,7 +442,11 @@ export const SignupModal = ({
     submittingRef.current = true;
     setOpeningCheckout(true);
     try {
-      const { checkoutUrl } = await signupWebService.startTrial(ctx.profileId, digits);
+      const { checkoutUrl } = await signupWebService.startTrial(
+        ctx.profileId,
+        digits,
+        ctx.startTrialToken,
+      );
       writeSignupContext({ ...ctx, checkoutPending: true });
       pushAgendaBelaMainEvent({
         event: "checkout_opened",
