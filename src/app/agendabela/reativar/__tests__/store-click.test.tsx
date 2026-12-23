@@ -7,7 +7,11 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import React from "react";
 import { ReactivationFlow } from "../reactivation-flow";
 import { reactivationService } from "@/services/reactivation";
-import { APP_STORE_URL, GOOGLE_PLAY_BASE_URL } from "@/config/app-stores";
+import {
+  APP_STORE_PROVIDER_TOKEN,
+  APP_STORE_URL,
+  GOOGLE_PLAY_BASE_URL,
+} from "@/config/app-stores";
 import { MAIN_RESET_KEYS } from "@/lib/analytics/dataLayer";
 
 jest.mock("@/services/reactivation", () => ({
@@ -161,10 +165,10 @@ describe("reativação: store_click nos links de loja", () => {
       utm_source: "whatsapp",
       utm_campaign: "reativacao_nov26",
     });
-    // O link da App Store não muda com a origem.
+    // A App Store leva a mesma campanha como ct, com o pt.
     expect(screen.getByRole("link", { name: /App Store \(iOS\)/i })).toHaveAttribute(
       "href",
-      APP_STORE_URL,
+      `${APP_STORE_URL}?ct=reativacao_nov26&pt=${APP_STORE_PROVIDER_TOKEN}`,
     );
   });
 });

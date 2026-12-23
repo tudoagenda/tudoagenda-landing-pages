@@ -11,7 +11,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { Spinner } from "@/components/ui/spinner";
 import { AppStoreBadges } from "@/components/app-store-badges/app-store-badges";
-import { APP_STORE_URL, googlePlayUrl } from "@/config/app-stores";
+import { appStoreUrlForSession, googlePlayUrl } from "@/config/app-stores";
 import {
   getLandingAttribution,
   pushAgendaBelaMainEvent,
@@ -138,9 +138,12 @@ function OpenAppButton({
 }) {
   const [device, setDevice] = useState<DeviceOs | null>(null);
   const [androidHref, setAndroidHref] = useState("");
+  const [iosHref, setIosHref] = useState("");
   useEffect(() => {
     setDevice(detectDevice());
-    setAndroidHref(googlePlayUrl(getLandingAttribution()));
+    const attribution = getLandingAttribution();
+    setAndroidHref(googlePlayUrl(attribution));
+    setIosHref(appStoreUrlForSession(attribution));
   }, []);
 
   if (device === null) return null;
@@ -166,7 +169,7 @@ function OpenAppButton({
   const store = device === "ios" ? "app_store" : "google_play";
   return (
     <a
-      href={device === "ios" ? APP_STORE_URL : androidHref}
+      href={device === "ios" ? iosHref : androidHref}
       target="_blank"
       rel="noopener noreferrer"
       className={className}

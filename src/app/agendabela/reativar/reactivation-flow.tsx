@@ -5,6 +5,7 @@ import Link from "next/link";
 import {
   APP_STORE_URL,
   GOOGLE_PLAY_BASE_URL,
+  appStoreUrlForSession,
   googlePlayUrl,
 } from "@/config/app-stores";
 import { COMPANY_LEGAL_IDENTIFICATION, SUPPORT_WHATSAPP_URL } from "@/config/company";
@@ -77,6 +78,7 @@ export function ReactivationFlow() {
 
   // Sem atribuição no servidor; no client o link da Google Play ganha o referrer.
   const [androidHref, setAndroidHref] = useState<string>(GOOGLE_PLAY_BASE_URL);
+  const [iosHref, setIosHref] = useState<string>(APP_STORE_URL);
 
   const lookup = useReactivationLookup();
   const startReactivation = useReactivationStart();
@@ -84,7 +86,9 @@ export function ReactivationFlow() {
   // Detecta volta do AbacatePay com ?reactivation=success
   useEffect(() => {
     // Antes de limpar a URL: a origem da sessão (UTMs) vai no link da Google Play.
-    setAndroidHref(googlePlayUrl(getLandingAttribution()));
+    const attribution = getLandingAttribution();
+    setAndroidHref(googlePlayUrl(attribution));
+    setIosHref(appStoreUrlForSession(attribution));
     const params = new URLSearchParams(window.location.search);
     if (params.get("reactivation") === "success") {
       setStep("success");
@@ -709,7 +713,7 @@ export function ReactivationFlow() {
             {/* Links das lojas (mesmos do resto do site, em src/config/app-stores.ts) */}
             <div className="flex flex-col sm:flex-row gap-3">
               <a
-                href={APP_STORE_URL}
+                href={iosHref}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => trackStoreClick("app_store", "reativacao_concluida_baixar_app")}
@@ -756,7 +760,7 @@ export function ReactivationFlow() {
 
             <div className="flex flex-col gap-3">
               <a
-                href={APP_STORE_URL}
+                href={iosHref}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => trackStoreClick("app_store", "ja_assinante_baixar_app")}
