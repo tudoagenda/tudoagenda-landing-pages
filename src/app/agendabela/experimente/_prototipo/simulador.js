@@ -14,7 +14,7 @@
  * Todos os dados são fictícios e vivem só na memória desta aba.
  */
 /* eslint-disable @typescript-eslint/no-unused-expressions -- estilo `a&&b()` do protótipo, mantido para não reescrever o simulador */
-import { APP_STORE_URL, STORE_BADGES, googlePlayUrl } from '@/config/app-stores';
+import { STORE_BADGES, appStoreUrlForSession, googlePlayUrl } from '@/config/app-stores';
 
 /**
  * @param {{ track: (e: Record<string, unknown>) => void, attribution?: Record<string, string> }} opts
@@ -75,7 +75,7 @@ const hint = c => c ? ' hint' : '';
 /* [prod] assets em /public */
 const ASSET={icon:'/images/experimente/agenda-bela-icone.png', ios:STORE_BADGES.appStore.src, android:STORE_BADGES.googlePlay.src, qr:'/images/experimente/qr-experimente.png'};
 /* [prod] links da fonte única; a Google Play recebe a atribuição da landing (UTMs, gclid, fbclid; mesma fonte do dataLayer) no Install Referrer */
-const STORE={ios:APP_STORE_URL, android:googlePlayUrl(attribution)};
+const STORE={ios:appStoreUrlForSession(attribution), android:googlePlayUrl(attribution)};
 const OS = /iPhone|iPad|iPod/.test(navigator.userAgent)?'ios':/Android/.test(navigator.userAgent)?'android':'desktop';
 /* [prod] QR de https://tudoagenda.com.br/agendabela/experimente pré-gerado com o mesmo qrcodejs do protótipo (168px, #213745, nível M) */
 const QR_SRC=ASSET.qr;

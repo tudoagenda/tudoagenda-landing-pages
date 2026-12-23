@@ -28,6 +28,20 @@ export function appStoreUrl(
   return `${APP_STORE_URL}?${params.toString()}`;
 }
 
+/**
+ * Link da App Store com a `utm_campaign` da sessão como `ct`, o par do
+ * `referrer` da Google Play. Sem campanha utilizável, o link sai limpo.
+ */
+export function appStoreUrlForSession(
+  attribution: Record<string, string | undefined> = {},
+): string {
+  const campanha = (attribution.utm_campaign ?? "").replace(
+    /[^A-Za-z0-9_.-]/g,
+    "_",
+  );
+  return appStoreUrl(/[A-Za-z0-9]/.test(campanha) ? campanha : undefined);
+}
+
 export const GOOGLE_PLAY_BASE_URL =
   "https://play.google.com/store/apps/details?id=com.tudoagenda.agendabela.salao&hl=pt_BR&gl=BR";
 

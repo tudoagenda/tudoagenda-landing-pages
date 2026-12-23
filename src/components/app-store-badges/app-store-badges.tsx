@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import {
   APP_STORE_URL,
   GOOGLE_PLAY_BASE_URL,
+  appStoreUrlForSession,
   STORE_BADGES,
   googlePlayUrl,
 } from "@/config/app-stores";
@@ -65,10 +66,13 @@ export function AppStoreBadges({
   );
   // Sem atribuição no servidor; no client o link da Google Play ganha o referrer.
   const [androidHref, setAndroidHref] = useState<string>(GOOGLE_PLAY_BASE_URL);
+  const [iosHref, setIosHref] = useState<string>(APP_STORE_URL);
 
   useEffect(() => {
     setPlatform(forcePlatform ?? detectPlatform());
-    setAndroidHref(googlePlayUrl(getLandingAttribution()));
+    const attribution = getLandingAttribution();
+    setAndroidHref(googlePlayUrl(attribution));
+    setIosHref(appStoreUrlForSession(attribution));
   }, [forcePlatform]);
 
   const track = (store: "app_store" | "google_play") => {
@@ -90,7 +94,7 @@ export function AppStoreBadges({
         }
       >
         <a
-          href={APP_STORE_URL}
+          href={iosHref}
           target="_blank"
           rel="noopener noreferrer"
           onClick={() => track("app_store")}
@@ -140,7 +144,7 @@ export function AppStoreBadges({
       <div className="flex gap-2 justify-center items-center flex-wrap">
         {showIOS && (
           <a
-            href={APP_STORE_URL}
+            href={iosHref}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-block"
