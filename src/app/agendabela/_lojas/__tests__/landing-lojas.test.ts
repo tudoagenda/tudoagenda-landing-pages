@@ -993,7 +993,7 @@ describe("Oferta Agenda Bela: comportamento", () => {
       ),
     ];
     mount(OFERTA, { ua: UA.iphone });
-    expect(hrefs()).toEqual([`${APP_STORE_URL}?ct=oferta`]);
+    expect(hrefs()).toEqual([`${APP_STORE_URL}?ct=oferta&pt=129044037`]);
     cleanup?.();
 
     mount(OFERTA, {
@@ -1002,7 +1002,7 @@ describe("Oferta Agenda Bela: comportamento", () => {
     });
     // Só letras, números, _ . - e no máximo 40 caracteres (limite da Apple).
     expect(hrefs()).toEqual([
-      `${APP_STORE_URL}?ct=agendabela_oferta_nov26_com_nome_bem_com`,
+      `${APP_STORE_URL}?ct=agendabela_oferta_nov26_com_nome_bem_com&pt=129044037`,
     ]);
     cleanup?.();
 

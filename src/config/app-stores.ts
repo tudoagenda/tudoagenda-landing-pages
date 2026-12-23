@@ -8,14 +8,24 @@ export const APP_STORE_URL =
   "https://apps.apple.com/br/app/agenda-bela/id6782112738";
 
 /**
- * Link da App Store com a campanha (`ct`), que aparece no App Analytics.
- * Sem provider token (`pt`) a Apple não atribui a instalação à campanha: o
- * `ct` sozinho só fica pronto para quando o `pt` existir.
+ * Provider token (`pt`) da conta no App Store Connect (App Analytics →
+ * Fontes → "Gerar link de campanha"). Não é segredo: vai em todo link de
+ * campanha. Vazio = o `ct` sai sozinho e a Apple não atribui a instalação.
  */
-export function appStoreUrl(campanha?: string): string {
-  return campanha
-    ? `${APP_STORE_URL}?ct=${encodeURIComponent(campanha)}`
-    : APP_STORE_URL;
+export const APP_STORE_PROVIDER_TOKEN = "129044037";
+
+/**
+ * Link da App Store com a campanha (`ct`, até 40 caracteres), que aparece em
+ * App Analytics → Fontes → Campanhas quando o `pt` está preenchido.
+ */
+export function appStoreUrl(
+  campanha?: string,
+  providerToken: string = APP_STORE_PROVIDER_TOKEN,
+): string {
+  if (!campanha) return APP_STORE_URL;
+  const params = new URLSearchParams({ ct: campanha.slice(0, 40) });
+  if (providerToken) params.set("pt", providerToken);
+  return `${APP_STORE_URL}?${params.toString()}`;
 }
 
 export const GOOGLE_PLAY_BASE_URL =
