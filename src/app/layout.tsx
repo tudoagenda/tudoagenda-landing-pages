@@ -17,6 +17,13 @@ const aguilar = localFont({
 
 const siteUrl = "https://tudoagenda.com.br";
 
+/**
+ * HTML com cache curto no CDN (s-maxage=300, stale-while-revalidate): um
+ * deploy aparece no CloudFront em até 5 minutos, sem invalidação. Os assets
+ * com hash em /_next/static seguem com cache imutável.
+ */
+export const revalidate = 300;
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
